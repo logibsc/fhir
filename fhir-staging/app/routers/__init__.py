@@ -15,9 +15,10 @@ import sys
 
 from fastapi import APIRouter
 
+from . import dicom as dicom
 from . import staging_medical_record as staging_medical_record
 
-__all__ = ["discover_routers", "staging_medical_record"]
+__all__ = ["dicom", "discover_routers", "staging_medical_record"]
 
 
 def discover_routers() -> dict[str, APIRouter]:

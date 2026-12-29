@@ -34,7 +34,11 @@ OPENAPI_TAGS = [
             "file, reads it, and writes the observations back here for review "
             "before anything is promoted into the FHIR server."
         ),
-    }
+    },
+    {
+        "name": "DICOM",
+        "description": "Upload DICOM files to the Orthanc server.",
+    },
 ]
 
 

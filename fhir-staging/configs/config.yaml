@@ -46,3 +46,9 @@ routes:
   # code change.
   enabled:
     - staging_medical_record
+    - dicom
+
+orthanc:
+  url: http://localhost:8042
+  timeout_seconds: 30.0
+  auth_enabled: true

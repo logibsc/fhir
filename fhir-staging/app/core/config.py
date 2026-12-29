@@ -17,6 +17,16 @@ class RoutesConfig(BaseModel):
     enabled: list[str] = Field(default_factory=list)
 
 
+class OrthancConfig(BaseModel):
+    """Orthanc DICOM server connection settings."""
+
+    url: str = "http://localhost:8042"
+    timeout_seconds: float = 30.0
+    auth_enabled: bool = True
+    username: str = ""
+    password: str = ""
+
+
 class LogConfig(BaseModel):
     """Observability config — consumed by app.core.logging.setup_logging(),
     app.middleware.access_log, and app.core.database's query listeners."""
@@ -75,6 +85,7 @@ class Settings(BaseSettings):
 
     routes: RoutesConfig = Field(default_factory=RoutesConfig)
     logging: LogConfig = Field(default_factory=LogConfig)
+    orthanc: OrthancConfig = Field(default_factory=OrthancConfig)
 
     model_config = SettingsConfigDict(
         env_file=".env",
